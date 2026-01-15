@@ -216,6 +216,16 @@ const getDashboard = async (req, res) => {
       total_amount: currentMonthContributions.reduce((sum, c) => sum + parseFloat(c.amount || 0), 0)
     };
 
+    // Get recent contributions (last 5)
+    const recentContributions = await Contribution.findAll({
+      member_id: memberId,
+      limit: 5,
+      orderBy: 'contribution_date',
+      orderDirection: 'DESC'
+    });
+
+    dashboard.recent_contributions = recentContributions;
+
     res.status(200).json({
       dashboard
     });
